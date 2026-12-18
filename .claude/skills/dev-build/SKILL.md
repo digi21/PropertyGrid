@@ -67,7 +67,7 @@ dotnet pack src/Digi21.WinUI.PropertyGrid/Digi21.WinUI.PropertyGrid.csproj -c Re
 git push
 ```
 
-MinVer works the version out from the git history: after `v1.0.0` it produces `1.0.1-dev.N`, where N
+MinVer works the version out from the git history: after `v2.0.0` it produces `2.0.1-dev.N`, where N
 counts commits since the tag. **Every pack therefore produces a version nobody has used**, which is
 the whole point — the consumer picks it up without anyone clearing the NuGet cache.
 
@@ -83,17 +83,18 @@ can be unlisted, never deleted. An ordinary push is always safe; only the tag pu
 The bar for pushing one is that **the consumer has confirmed the integration works** on the dev
 build. Say so and wait if they have not.
 
-Releasing is then `git tag v1.0.1 && git push origin v1.0.1` — bump from the highest existing tag,
+Release version 2.0.1 by running `git tag v2.0.1 && git push origin v2.0.1` — bump from the highest existing tag,
 `git tag -l`. Before tagging, close the `[Unreleased]` heading in `CHANGELOG.md` as that version
 with today's date, and commit that first so the tag lands on it.
 
-The infrastructure is set up and has published once: a trusted publishing policy on nuget.org
+Publishing to nuget.org is already configured: a trusted publishing policy on nuget.org
 (owner `digi21`, repo `PropertyGrid`, workflow file `release.yml`, no environment) exchanges the
 job's OIDC token for a one-hour key, and the `NUGET_USER` secret holds the nuget.org profile name.
 Nothing to configure again. If the login step ever fails, it is the policy or that secret, and the
 fix is to delete the tag, correct it and retag.
 
-v1.0.0 went out on 2026-08-15. Watch the run with the public API — there is no `gh` on this machine:
+release.yml published v1.0.0 to nuget.org on 2026-08-15 and v2.0.0 on 2026-12-18. Watch the release.yml run
+with the public API — there is no `gh` on this machine:
 `https://api.github.com/repos/digi21/PropertyGrid/actions/runs?per_page=5`, then
 `https://api.nuget.org/v3-flatcontainer/digi21.winui.propertygrid/index.json` for indexing, which
 lags the green tick by several minutes.

@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-18
+
 ### Changed
 
 - **Breaking.** `PropertyGridStrings` is gone. Every string it held is now a resource key with the
